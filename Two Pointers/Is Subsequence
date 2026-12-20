@@ -1,0 +1,36 @@
+Place two pointers at the start of two strings
+If the characters are the same, then increase both; if different, then only increase j 
+Check for first string complete traversal, then decide whether true or false
+Handle base case: when s is empty, return true
+
+
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+
+        if(s.length() == 0)
+        {
+            return true;
+        }
+        
+        int i = 0;
+        int j = 0;
+
+        while(j<t.length())
+        {
+            if(s.charAt(i) != t.charAt(j))
+            {
+                j++;
+            }
+            else{
+                i++;
+                j++;
+            }
+
+            if(i == s.length())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}
