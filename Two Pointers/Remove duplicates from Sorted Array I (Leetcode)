@@ -1,0 +1,25 @@
+Start a loop from 1 to the end of the array
+Place another pointer, i, at the start of the array
+Compare the elements of i with the other array elements 
+If a difference is found, then increase i and put the value of j
+If they are the same, then only increase j
+
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        
+        int i=0;
+        int count = 1;
+        for(int j=1;j<nums.length;j++)
+        {
+            if(nums[i] != nums[j])
+            {
+                i++;
+                nums[i] = nums[j];
+                count++;
+            }
+            
+        }
+        return count;
+    }
+}
