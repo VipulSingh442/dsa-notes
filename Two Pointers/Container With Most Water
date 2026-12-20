@@ -1,0 +1,33 @@
+Place the two pointers at the start and end of the heights array
+Calculate the volume of water stored by multiplying the lowest height between the two pointers by the distance
+then compare with the maxVol variable 
+update the pointers according to min height 
+
+
+class Solution {
+    public int maxArea(int[] height) {
+        
+        int currVol = 0;
+        int maxVol = Integer.MIN_VALUE;
+
+        int lp = 0;
+        int rp = height.length-1;
+
+        while(lp != rp)
+        {
+            int minH = Math.min(height[lp],height[rp]);
+            int dist = rp-lp;
+            currVol = minH * dist;
+            maxVol = Math.max(currVol,maxVol);
+
+            if(height[lp] < height[rp])
+            {
+                lp++;
+            }
+            else{
+                rp--;
+            }
+        }
+        return maxVol;
+    }
+}
