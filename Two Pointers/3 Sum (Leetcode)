@@ -1,0 +1,62 @@
+Firstly, sort the Array
+Start a for loop till the third-to-last element so that for every i we can find the other two pairs j and k
+Then make sure to skip the duplicate values of i 
+Then start a while loop and use two pointers for pairs of j and k; also make sure to skip the duplicate values of both of them
+Once the pairs are found, add them to the main list
+
+
+import java.util.Arrays;
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        
+        List<List<Integer>> mainList = new LinkedList<>();
+        Arrays.sort(nums);
+
+        for(int i=0; i<nums.length-2; i++)
+        {
+
+            if(i>0 && nums[i] == nums[i-1])
+            {
+                continue;
+            }
+            int j = i+1;
+            int k = nums.length-1;
+
+            while(j<k)
+            {
+                int sum = nums[i] + nums[j] + nums[k];
+                if(sum > 0)
+                {
+                    k--;
+                }
+                else if(sum < 0)
+                {
+                    j++;
+                }
+                else{
+                    List<Integer> list =  new LinkedList<>();
+                    list.add(nums[i]);
+                    list.add(nums[j]);
+                    list.add(nums[k]);
+
+                    mainList.add(list);
+
+                    j++;
+                    k--;
+
+
+                    while(j<k && nums[j] == nums[j-1])
+                    {
+                        j++;
+                    }
+
+                    while(j<k && nums[k] == nums[k+1])
+                    {
+                        k--;
+                    }
+                }
+            }
+        }
+        return mainList;
+    }
+}
