@@ -1,26 +1,10 @@
+Apply the basic binary search 
+If the target is found, then return its index 
+If the target is not found, then si is always pointing to its original position; return the starting index
 
 
-## 🧠 Idea (in simple terms)
 
-* If the element exists → return its index
-* If it doesn’t → return the index where it **should be inserted** to keep the array sorted
 
-👉 The trick:
-At the end of binary search, the pointer `si` naturally lands at the correct insert position.
-
----
-
-## ⚙️ Approach
-
-* Use standard binary search
-* Keep narrowing the range:
-
-  * If `nums[mid] < target` → go right
-  * If `nums[mid] > target` → go left
-* If found → return index
-* If not found → return `si`
-
----
 
 ## 💻 Code
 
